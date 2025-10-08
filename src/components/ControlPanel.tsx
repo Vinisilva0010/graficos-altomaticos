@@ -1,3 +1,4 @@
+
 import type { FC } from 'react';
 import { BarChart3, LineChart, PieChart, FileX } from 'lucide-react';
 import { Label } from '@/components/ui/label';
@@ -11,13 +12,31 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import type { ChartType } from '@/app/page';
 
 interface ControlPanelProps {
   fileName: string;
   onReset: () => void;
+  columns: string[];
+  xAxis: string;
+  setXAxis: (value: string) => void;
+  yAxis: string[];
+  onYAxisChange: (value: string) => void;
+  chartType: ChartType;
+  setChartType: (value: ChartType) => void;
 }
 
-const ControlPanel: FC<ControlPanelProps> = ({ fileName, onReset }) => {
+const ControlPanel: FC<ControlPanelProps> = ({
+  fileName,
+  onReset,
+  columns,
+  xAxis,
+  setXAxis,
+  yAxis,
+  onYAxisChange,
+  chartType,
+  setChartType
+}) => {
   return (
     <aside className="w-96 min-w-96 p-6 bg-card border-r border-border h-screen overflow-y-auto flex flex-col">
       <div className="flex-1 space-y-8">
@@ -47,32 +66,28 @@ const ControlPanel: FC<ControlPanelProps> = ({ fileName, onReset }) => {
           <h3 className="text-lg font-headline font-semibold">Passo 1: Selecione as Colunas</h3>
           <div className="space-y-4">
             <Label className="font-medium text-foreground">Para o Eixo X (Categorias)</Label>
-            <RadioGroup defaultValue="mes" className="space-y-2">
-              <div className="flex items-center space-x-3">
-                <RadioGroupItem value="mes" id="x-mes" />
-                <Label htmlFor="x-mes" className="font-normal cursor-pointer">mes</Label>
-              </div>
-              <div className="flex items-center space-x-3">
-                <RadioGroupItem value="categoria" id="x-categoria" />
-                <Label htmlFor="x-categoria" className="font-normal cursor-pointer">categoria</Label>
-              </div>
+            <RadioGroup value={xAxis} onValueChange={setXAxis} className="space-y-2">
+              {columns.map(col => (
+                <div key={`x-${col}`} className="flex items-center space-x-3">
+                  <RadioGroupItem value={col} id={`x-${col}`} />
+                  <Label htmlFor={`x-${col}`} className="font-normal cursor-pointer">{col}</Label>
+                </div>
+              ))}
             </RadioGroup>
           </div>
           <div className="space-y-4">
             <Label className="font-medium text-foreground">Para o Eixo Y (Valores)</Label>
             <div className="space-y-2">
-              <div className="flex items-center space-x-3">
-                <Checkbox id="y-vendas" />
-                <Label htmlFor="y-vendas" className="font-normal cursor-pointer">vendas</Label>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Checkbox id="y-unidades" />
-                <Label htmlFor="y-unidades" className="font-normal cursor-pointer">unidades_vendidas</Label>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Checkbox id="y-custo" />
-                <Label htmlFor="y-custo" className="font-normal cursor-pointer">custo_marketing</Label>
-              </div>
+              {columns.map(col => (
+                <div key={`y-${col}`} className="flex items-center space-x-3">
+                  <Checkbox 
+                    id={`y-${col}`} 
+                    checked={yAxis.includes(col)}
+                    onCheckedChange={() => onYAxisChange(col)}
+                  />
+                  <Label htmlFor={`y-${col}`} className="font-normal cursor-pointer">{col}</Label>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -81,15 +96,30 @@ const ControlPanel: FC<ControlPanelProps> = ({ fileName, onReset }) => {
         <div className="space-y-4">
           <h3 className="text-lg font-headline font-semibold">Passo 2: Escolha o Gráfico</h3>
           <div className="grid grid-cols-3 gap-2">
-            <Button variant="outline" className="flex flex-col h-24 items-center justify-center gap-2 p-2 text-center focus:bg-accent focus:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground">
+            <Button 
+              variant="outline" 
+              className="flex flex-col h-24 items-center justify-center gap-2 p-2 text-center"
+              data-active={chartType === 'bar'}
+              onClick={() => setChartType('bar')}
+            >
               <BarChart3 className="w-8 h-8" />
               <span className="text-xs">Barras</span>
             </Button>
-            <Button variant="outline" className="flex flex-col h-24 items-center justify-center gap-2 p-2 text-center focus:bg-accent focus:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground">
+            <Button 
+              variant="outline" 
+              className="flex flex-col h-24 items-center justify-center gap-2 p-2 text-center"
+              data-active={chartType === 'line'}
+              onClick={() => setChartType('line')}
+            >
               <LineChart className="w-8 h-8" />
               <span className="text-xs">Linhas</span>
             </Button>
-            <Button variant="outline" className="flex flex-col h-24 items-center justify-center gap-2 p-2 text-center focus:bg-accent focus:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground">
+            <Button 
+              variant="outline" 
+              className="flex flex-col h-24 items-center justify-center gap-2 p-2 text-center"
+              data-active={chartType === 'pie'}
+              onClick={() => setChartType('pie')}
+            >
               <PieChart className="w-8 h-8" />
               <span className="text-xs">Pizza</span>
             </Button>
