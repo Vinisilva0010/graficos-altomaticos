@@ -33,7 +33,7 @@ const FileDropzone: FC<FileDropzoneProps> = ({ onFileUpload }) => {
                 <div
                     {...getRootProps()}
                     className={`flex flex-col items-center justify-center p-12 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${
-                    isDragActive ? 'border-primary bg-accent' : 'border-border hover:border-primary hover:bg-accent/50'
+                    isDragActive ? 'border-primary bg-accent/20' : 'border-border hover:border-primary hover:bg-accent/10'
                     }`}
                 >
                     <input {...getInputProps()} />
@@ -41,10 +41,10 @@ const FileDropzone: FC<FileDropzoneProps> = ({ onFileUpload }) => {
                         <UploadCloud className="w-10 h-10 text-primary" />
                     </div>
                     <h1 className="text-2xl font-headline font-semibold text-foreground mb-2 text-center">
-                        Arraste e solte seu arquivo aqui
+                        Zanvexis Chart Builder
                     </h1>
                     <p className="text-muted-foreground mb-6 text-center">
-                        ou clique para selecionar um arquivo do seu computador
+                        Arraste e solte seu arquivo .csv aqui ou clique para selecionar
                     </p>
                     <Button variant="default" size="lg" type="button" className="font-semibold">
                         Procurar Arquivo
